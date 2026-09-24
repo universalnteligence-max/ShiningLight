@@ -1,6 +1,7 @@
 const User = require('../models/User');
 const Organization = require('../models/Organization');
 const SubscriptionPlan = require('../models/SubscriptionPlan');
+const Subscription = require('../models/Subscription');
 const generateToken = require('../utils/generateToken');
 
 // @desc    Auth user & get token
@@ -111,19 +112,30 @@ const registerAdmin = async (req, res) => {
         planId,
         phoneNumber,
         registrationAmount,
-        paymentMethod
+        paymentMethod,
+        registrationStatus // Added to handle 'Cancelled' or 'Failed' status
     } = req.body;
 
     try {
-        // ... existence checks ...
-        const userExists = await User.findOne({ email: adminEmail });
-        if (userExists) {
-            return res.status(400).json({ success: false, message: 'User already exists with this email' });
-        }
+        // If it's a success registration, we clean up any partial/cancelled ones with the same email or name
+        if (!registrationStatus || registrationStatus === 'Active') {
+            const existingUser = await User.findOne({ email: adminEmail });
+            if (existingUser) {
+                const existingOrg = await Organization.findById(existingUser.organizationId);
+                if (existingOrg && existingOrg.status === 'Active') {
+                    return res.status(400).json({ success: false, message: 'An active account already exists with this email.' });
+                }
+                await User.deleteOne({ _id: existingUser._id });
+                if (existingOrg) await Organization.deleteOne({ _id: existingOrg._id });
+            }
 
-        const orgExists = await Organization.findOne({ name: organizationName });
-        if (orgExists) {
-            return res.status(400).json({ success: false, message: 'Organization name already taken' });
+            const existingOrgByName = await Organization.findOne({ name: organizationName });
+            if (existingOrgByName) {
+                if (existingOrgByName.status === 'Active') {
+                    return res.status(400).json({ success: false, message: 'An active organization already exists with this name.' });
+                }
+                await Organization.deleteOne({ _id: existingOrgByName._id });
+            }
         }
 
         const plan = await SubscriptionPlan.findById(planId);
@@ -145,7 +157,8 @@ const registerAdmin = async (req, res) => {
             phoneNumber,
             registrationAmount,
             paymentMethod,
-            status: 'Pending',
+            status: registrationStatus === 'Cancelled' ? 'Rejected' : 'Active', 
+            paymentStatus: registrationStatus === 'Cancelled' ? 'Pending' : 'Paid',
             planType: plan.billingPeriod,
             startDate,
             expireDate
@@ -164,9 +177,20 @@ const registerAdmin = async (req, res) => {
         organization.adminUserId = adminUser._id;
         await organization.save();
 
+        // Create Subscription record for revenue tracking
+        await Subscription.create({
+            organizationId: organization._id,
+            planId: plan._id,
+            amount: registrationAmount || plan.price,
+            status: registrationStatus === 'Cancelled' ? 'Cancelled' : 'Active',
+            billingDate: new Date()
+        });
+
         res.status(201).json({
             success: true,
-            message: 'Registration request submitted successfully. Awaiting SuperAdmin approval.'
+            message: registrationStatus === 'Cancelled' 
+                ? 'Attempt logged. Payment was not completed.'
+                : 'Registration successful! Your account is now active. You can login immediately.'
         });
     } catch (error) {
         console.error('Registration Error:', error);

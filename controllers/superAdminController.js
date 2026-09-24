@@ -482,10 +482,10 @@ exports.getRevenueStats = async (req, res) => {
             createdAt: { $gte: startOfMonth }
         });
 
-        // 7. Transaction Log (Latest 10)
+        // 7. Transaction Log (Latest 20)
         const transactions = await Subscription.find()
             .sort({ billingDate: -1 })
-            .limit(10)
+            .limit(20)
             .populate('organizationId', 'name');
 
         const formattedTransactions = transactions.map(t => ({
@@ -494,7 +494,7 @@ exports.getRevenueStats = async (req, res) => {
             org: t.organizationId?.name || 'Unknown',
             amount: t.amount,
             date: t.billingDate.toISOString().split('T')[0],
-            status: 'Paid'
+            status: t.status || 'Unknown'
         }));
 
         res.status(200).json({

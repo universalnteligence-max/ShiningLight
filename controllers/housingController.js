@@ -1179,6 +1179,42 @@ exports.saveMonthlySnapshot = async (req, res) => {
     }
 };
 
+// @desc    Unlock a finalized monthly snapshot for editing
+// @route   POST /api/housing/dashboard/:siteId/snapshot/unlock
+// @access  Private (Admin / Program Lead)
+exports.unlockMonthlySnapshot = async (req, res) => {
+    try {
+        const { siteId } = req.params;
+        const organizationId = req.user.organizationId;
+        const { month } = req.body;
+
+        if (!month) {
+            return res.status(400).json({ success: false, message: 'Please provide month' });
+        }
+
+        const snapshot = await MonthlySnapshot.findOne({ siteId, month, organizationId });
+
+        if (!snapshot) {
+            return res.status(404).json({ success: false, message: 'Snapshot not found' });
+        }
+
+        snapshot.isFinalized = false;
+        snapshot.finalizedBy = null;
+        snapshot.finalizedAt = null;
+
+        await snapshot.save();
+
+        res.status(200).json({
+            success: true,
+            message: 'Monthly Snapshot unlocked for editing',
+            data: snapshot
+        });
+    } catch (error) {
+        console.error('unlockMonthlySnapshot error:', error);
+        res.status(500).json({ success: false, message: error.message });
+    }
+};
+
 // @desc    Get 3-Month and 6-Month score trends
 // @route   GET /api/housing/trends/:siteId
 // @access  Private

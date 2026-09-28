@@ -14,6 +14,7 @@ const {
     saveParticipantMonthlyReview,
     getMonthlyDashboard,
     saveMonthlySnapshot,
+    unlockMonthlySnapshot,
     getSiteTrends,
     reassignBed
 } = require('../controllers/housingController');
@@ -45,6 +46,7 @@ router.post('/participant/:studentId/monthly-review', authorize('admin', 'staff'
 // Monthly Dashboard, 7-Question Review, Scoring & Snapshots (Admin / Program Lead)
 router.get('/dashboard/:siteId', getMonthlyDashboard);
 router.post('/dashboard/:siteId/snapshot', authorize('admin', 'super_admin'), saveMonthlySnapshot);
+router.post('/dashboard/:siteId/snapshot/unlock', authorize('admin', 'super_admin'), unlockMonthlySnapshot);
 router.get('/trends/:siteId', getSiteTrends);
 
 module.exports = router;

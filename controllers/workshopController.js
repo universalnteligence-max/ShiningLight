@@ -8,12 +8,13 @@ const getWorkshops = async (req, res) => {
     try {
         const workshops = await Workshop.find({ organizationId: req.user.organizationId }).sort({ createdAt: -1 });
 
-        // Map to return expected format: id, name, pointsReward, createdAt
+        // Map to return expected format: id, name, description, zone, pointsReward, createdAt
         const formattedWorkshops = workshops.map(w => ({
             id: w._id,
             _id: w._id, // Legacy support just in case frontend needs it
             name: w.name,
             description: w.description,
+            zone: w.zone || 'Social',
             pointsReward: w.pointsReward,
             createdAt: w.createdAt
         }));
@@ -56,7 +57,7 @@ const getWorkshopById = async (req, res) => {
 // @access  Private/Admin
 const createWorkshop = async (req, res) => {
     try {
-        const { name, description, pointsReward } = req.body;
+        const { name, description, pointsReward, zone } = req.body;
 
         if (!name) {
             return res.status(400).json({ success: false, message: 'Please add a workshop name' });
@@ -65,6 +66,7 @@ const createWorkshop = async (req, res) => {
         const workshop = await Workshop.create({
             name,
             description,
+            zone: zone || 'Social',
             pointsReward: pointsReward || 1,
             createdBy: req.user._id,
             organizationId: req.user.organizationId
@@ -76,6 +78,7 @@ const createWorkshop = async (req, res) => {
                 id: workshop._id,
                 name: workshop.name,
                 description: workshop.description,
+                zone: workshop.zone,
                 pointsReward: workshop.pointsReward
             }
         });
@@ -93,7 +96,7 @@ const createWorkshop = async (req, res) => {
 // @access  Private/Admin
 const updateWorkshop = async (req, res) => {
     try {
-        const { name, description, pointsReward } = req.body;
+        const { name, description, pointsReward, zone } = req.body;
 
         let workshop = await Workshop.findOne({ 
             _id: req.params.id, 
@@ -106,6 +109,7 @@ const updateWorkshop = async (req, res) => {
         if (name) updateData.name = name;
         if (description !== undefined) updateData.description = description;
         if (pointsReward !== undefined) updateData.pointsReward = pointsReward;
+        if (zone) updateData.zone = zone;
 
         workshop = await Workshop.findByIdAndUpdate(req.params.id, updateData, {
             new: true,
@@ -118,6 +122,7 @@ const updateWorkshop = async (req, res) => {
                 id: workshop._id,
                 name: workshop.name,
                 description: workshop.description,
+                zone: workshop.zone,
                 pointsReward: workshop.pointsReward
             }
         });

@@ -9,6 +9,11 @@ const workshopSchema = new mongoose.Schema(
         description: {
             type: String,
         },
+        zone: {
+            type: String,
+            enum: ['Social', 'Intellectual', 'Physical', 'Occupational', 'Financial', 'Spiritual', 'Emotional', 'Environmental'],
+            default: 'Social',
+        },
         pointsReward: {
             type: Number,
             default: 1,

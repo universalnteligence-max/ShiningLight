@@ -16,8 +16,19 @@ const app = express();
 // Body parser
 app.use(express.json());
 
-// Enable CORS
-app.use(cors());
+// Enable CORS (Allow Netlify, Localhost, Railway, and all clients)
+app.use(cors({
+    origin: function (origin, callback) {
+        // Dynamically allow requesting origin with credentials
+        return callback(null, true);
+    },
+    credentials: true,
+    methods: ['GET', 'POST', 'PUT', 'DELETE', 'PATCH', 'OPTIONS'],
+    allowedHeaders: ['Content-Type', 'Authorization', 'X-Requested-With', 'Accept'],
+}));
+
+// Handle preflight OPTIONS requests
+app.options(/(.*)/, cors());
 
 // Serve uploaded files statically
 app.use('/uploads', express.static(path.join(__dirname, 'uploads')));
@@ -40,6 +51,7 @@ app.use('/api/superadmin', superAdminRoutes);
 app.use('/api/plans', require('./routes/planRoutes'));
 app.use('/api/payment', paymentRoutes);
 app.use('/api/housing', require('./routes/housingRoutes'));
+app.use('/api/ridss', require('./routes/ridssRoutes'));
 
 // Basic API route
 app.get('/api', (req, res) => {

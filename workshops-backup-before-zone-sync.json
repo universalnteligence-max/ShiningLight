@@ -1,0 +1,146 @@
+[
+  {
+    "_id": "69ae75c9785deb3da3cf00a2",
+    "name": "Emotional Support",
+    "description": "Mental health and support.",
+    "points": 1,
+    "createdAt": "2026-03-09T07:24:57.765Z",
+    "updatedAt": "2026-03-09T07:24:57.765Z",
+    "__v": 0
+  },
+  {
+    "_id": "69ae75c9785deb3da3cf009f",
+    "name": "Social Wellness",
+    "description": "Building better relationships.",
+    "points": 1,
+    "createdAt": "2026-03-09T07:24:57.675Z",
+    "updatedAt": "2026-03-09T07:24:57.675Z",
+    "__v": 0
+  },
+  {
+    "_id": "69c5d64e6ca3ddfb95f8f73e",
+    "name": "Physical Wellness",
+    "description": "",
+    "pointsReward": 1,
+    "createdBy": "69b2a7d7e94fa16de4498260",
+    "organizationId": "69b2a7d7e94fa16de449825e",
+    "createdAt": "2026-03-27T00:58:54.558Z",
+    "updatedAt": "2026-04-02T12:13:57.009Z",
+    "__v": 0
+  },
+  {
+    "_id": "69c294a76ca3ddfb95f8f532",
+    "name": "Environmental Wellness",
+    "description": "",
+    "pointsReward": 1,
+    "createdBy": "69b2a7d7e94fa16de4498260",
+    "organizationId": "69b2a7d7e94fa16de449825e",
+    "createdAt": "2026-03-24T13:41:59.787Z",
+    "updatedAt": "2026-03-24T13:41:59.787Z",
+    "__v": 0
+  },
+  {
+    "_id": "69ae75c9785deb3da3cf00a5",
+    "name": "Career Development",
+    "description": "Resume building and interview tips.",
+    "points": 1,
+    "createdAt": "2026-03-09T07:24:57.837Z",
+    "updatedAt": "2026-03-09T07:24:57.837Z",
+    "__v": 0
+  },
+  {
+    "_id": "69ae7d48e3684ccbb774ff7c",
+    "name": "Technical Skills",
+    "description": "Learning core technologies.",
+    "points": 40,
+    "createdAt": "2026-03-09T07:56:56.401Z",
+    "updatedAt": "2026-03-09T09:47:55.780Z",
+    "__v": 0
+  },
+  {
+    "_id": "69b3b289d3644cf290c1ef91",
+    "name": "First Workshop",
+    "description": "Test first workshop",
+    "pointsReward": 5,
+    "createdBy": "69b29dd4e54b4fece73d76bd",
+    "organizationId": "69b29dd4e54b4fece73d76bb",
+    "createdAt": "2026-03-13T06:45:29.383Z",
+    "updatedAt": "2026-03-13T06:45:29.383Z",
+    "__v": 0
+  },
+  {
+    "_id": "69c294716ca3ddfb95f8f528",
+    "name": "Financial Wellness",
+    "description": "",
+    "pointsReward": 1,
+    "createdBy": "69b2a7d7e94fa16de4498260",
+    "organizationId": "69b2a7d7e94fa16de449825e",
+    "createdAt": "2026-03-24T13:41:05.289Z",
+    "updatedAt": "2026-03-24T13:41:05.289Z",
+    "__v": 0
+  },
+  {
+    "_id": "69c2945d6ca3ddfb95f8f523",
+    "name": "Intellectual Wellness",
+    "description": "",
+    "pointsReward": 1,
+    "createdBy": "69b2a7d7e94fa16de4498260",
+    "organizationId": "69b2a7d7e94fa16de449825e",
+    "createdAt": "2026-03-24T13:40:45.090Z",
+    "updatedAt": "2026-03-24T13:40:45.090Z",
+    "__v": 0
+  },
+  {
+    "_id": "69c294846ca3ddfb95f8f52d",
+    "name": "Social Wellness Zone",
+    "description": "",
+    "pointsReward": 1,
+    "createdBy": "69b2a7d7e94fa16de4498260",
+    "organizationId": "69b2a7d7e94fa16de449825e",
+    "createdAt": "2026-03-24T13:41:24.833Z",
+    "updatedAt": "2026-04-03T06:23:53.923Z",
+    "__v": 0
+  },
+  {
+    "_id": "69ae75c9785deb3da3cf009b",
+    "name": "Financial Literacy",
+    "description": "Basic money management.",
+    "points": 1,
+    "createdAt": "2026-03-09T07:24:57.592Z",
+    "updatedAt": "2026-03-09T07:24:57.592Z",
+    "__v": 0
+  },
+  {
+    "_id": "69c5d6646ca3ddfb95f8f743",
+    "name": "Spiritual Wellness",
+    "description": "",
+    "pointsReward": 1,
+    "createdBy": "69b2a7d7e94fa16de4498260",
+    "organizationId": "69b2a7d7e94fa16de449825e",
+    "createdAt": "2026-03-27T00:59:16.296Z",
+    "updatedAt": "2026-03-27T00:59:16.296Z",
+    "__v": 0
+  },
+  {
+    "_id": "69c2942f6ca3ddfb95f8f51b",
+    "name": "Occupational Wellness",
+    "description": "",
+    "pointsReward": 1,
+    "createdBy": "69b2a7d7e94fa16de4498260",
+    "organizationId": "69b2a7d7e94fa16de449825e",
+    "createdAt": "2026-03-24T13:39:59.763Z",
+    "updatedAt": "2026-03-24T13:39:59.763Z",
+    "__v": 0
+  },
+  {
+    "_id": "69c5d6826ca3ddfb95f8f748",
+    "name": "Emotional Wellness",
+    "description": "",
+    "pointsReward": 1,
+    "createdBy": "69b2a7d7e94fa16de4498260",
+    "organizationId": "69b2a7d7e94fa16de449825e",
+    "createdAt": "2026-03-27T00:59:46.980Z",
+    "updatedAt": "2026-03-27T00:59:46.980Z",
+    "__v": 0
+  }
+]
